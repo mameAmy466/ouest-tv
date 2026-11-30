@@ -31,7 +31,9 @@ Fichier à envoyer : `build/app/outputs/bundle/release/app-release.aab`
 3. **Fiche du Play Store** (textes ci-dessous) :
    - Icône : `store/play_icon_512.png` (512×512)
    - Image de présentation : `store/play_feature_1024x500.png` (1024×500)
-   - Captures d'écran téléphone : au moins 2 (accueil, direct, replay…), prises sur le téléphone.
+   - Captures d'écran téléphone (1080×1920) : `store/screenshots/` (démarrage, accueil, menu,
+     direct, replay). Faites avec les vraies vidéos d'Ouest TV renvoyées par l'API le 25/11 ; à
+     refaire sur le téléphone si l'interface change.
 4. **Contenu de l'application** : URL des règles de confidentialité (obligatoire, page web
    publique), sécurité des données, classification du contenu, public cible, annonces (non).
 5. Quand tout est vert : **Production → Créer une version** avec le même `.aab`.
