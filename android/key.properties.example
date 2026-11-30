@@ -1,0 +1,7 @@
+# Copier en android/key.properties (ce fichier-là n'est JAMAIS commité) et remplir.
+# Le keystore se crée avec :
+#   keytool -genkey -v -keystore ~/ouest-tv-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storePassword=MOT_DE_PASSE_DU_KEYSTORE
+keyPassword=MOT_DE_PASSE_DE_LA_CLE
+keyAlias=upload
+storeFile=/Users/VOUS/ouest-tv-upload.jks

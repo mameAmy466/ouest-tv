@@ -37,6 +37,10 @@ playlist YouTube synchronisée. Les rangées vides sont masquées.
   Avec un logo haute définition (1024 px ou plus), remplacez les fichiers de `assets/branding/`
   puis relancez les deux commandes ci-dessous.
 
+## Publication Google Play
+
+Voir [`store/README.md`](store/README.md) : clé de signature, `flutter build appbundle`, fiche Play Store (icône, image de présentation, textes).
+
 ## Icône et écran de démarrage natif
 
 L'icône de l'app est générée depuis `assets/branding/`, et l'écran affiché avant le chargement de
