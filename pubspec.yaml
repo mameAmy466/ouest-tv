@@ -121,6 +121,8 @@ flutter_launcher_icons:
   android: true
   adaptive_icon_background: "#0A0A0A"
   adaptive_icon_foreground: assets/branding/icon_foreground.png
+  # Pas de marge ajoutée : la taille du logo est réglée dans l'image elle-même.
+  adaptive_icon_foreground_inset: 0
   ios: true
   remove_alpha_ios: true
   web:
