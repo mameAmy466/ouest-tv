@@ -60,3 +60,66 @@ Fichier à envoyer : `build/app/outputs/bundle/release/app-release.aab`
 > Sur Ouest TV, c'est le temps du développement.
 
 **Catégorie** : Actualités et magazines
+
+---
+
+# Publier Ouest TV sur l'App Store (iPhone)
+
+L'app est configurée **iPhone uniquement** (pas d'iPad : pas de captures iPad à fournir).
+Identifiant (bundle ID) : **`com.acangroup.ouestTv`**.
+
+## 0. Prérequis
+- Un **compte Apple Developer** (99 $/an). Pour aCAN Group, un compte **Organisation**
+  (numéro D-U-N-S requis). Si aCAN en a déjà un (autres apps), utilisez-le.
+- Un Mac avec **Xcode** à jour et le compte Apple ajouté dans Xcode
+  (Xcode → Réglages → Comptes).
+
+## 1. Identifiant de l'app (une fois)
+developer.apple.com → Certificates, Identifiers & Profiles → **Identifiers → +** →
+App IDs → App → Bundle ID « Explicit » : `com.acangroup.ouestTv`, description « Ouest TV ».
+(Xcode peut aussi le créer automatiquement à l'étape 3.)
+
+## 2. Créer l'app dans App Store Connect
+appstoreconnect.apple.com → **Apps → + → Nouvelle app** :
+plateforme iOS, nom « Ouest TV », langue principale Français, bundle ID
+`com.acangroup.ouestTv`, SKU `ouest-tv`, accès complet.
+
+👉 Notez l'**Apple ID** de l'app (Informations sur l'app → Apple ID, un nombre) : il sert au
+lien de partage (`appStoreUrl` dans `lib/main.dart`).
+
+## 3. Signature dans Xcode (une fois)
+
+```bash
+open ios/Runner.xcworkspace
+```
+
+Runner → onglet **Signing & Capabilities** → cocher **Automatically manage signing** →
+**Team** : l'équipe aCAN Group.
+
+## 4. Construire et envoyer
+
+```bash
+flutter build ipa --release
+```
+
+Puis envoyer `build/ios/ipa/*.ipa` avec l'app **Transporter** (Mac App Store), ou ouvrir
+`build/ios/archive/Runner.xcarchive` dans Xcode → **Distribute App → App Store Connect**.
+Le numéro de build vient de `version:` dans `pubspec.yaml` (le nombre après `+` doit augmenter).
+
+## 5. Fiche App Store (App Store Connect → l'app → version 1.0)
+- **Captures iPhone 6,9"** (1320×2868) : `store/screenshots_iphone/`
+- **Texte promotionnel / Description** : textes Google Play ci-dessus
+- **Mots-clés** : `actualités,Afrique,Sénégal,info,TV,direct,replay,journal,reportage`
+- **URL d'assistance** et **URL des règles de confidentialité** : pages web publiques (ouest.tv)
+- **Catégorie** : Actualités (secondaire : Divertissement)
+- **Âge** : questionnaire, répondre « Aucun » partout → 4+ (ou 12+ selon le contenu)
+- **Confidentialité de l'app** : « Données non collectées » par l'app (vérifier avec aCAN
+  pour le lecteur YouTube intégré)
+- **Build** : choisir le build envoyé à l'étape 4 (après son traitement, ~15–30 min)
+- **Informations pour la vérification** : pas de compte de démo ; en note : « Application
+  de la chaîne Ouest TV : direct (onglet Ouest TV en direct) et replays YouTube de la chaîne. »
+
+Puis **Ajouter pour vérification → Soumettre**. Vérification Apple : en général 1 à 3 jours.
+
+> ⚠️ Comme pour Google Play : tant que l'API ne renvoie pas les vidéos d'Ouest TV, Apple
+> risque de refuser l'app (règle 4.2 « fonctionnalités minimales »).
