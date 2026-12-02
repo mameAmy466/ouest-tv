@@ -26,10 +26,10 @@ const config = TveConfig(
   // Site déclaré à YouTube pour le lecteur intégré (sinon erreurs 152/153).
   youtubeOrigin: OuestLinks.website,
   // Partage : on partage l'app (liens des stores).
-  // TODO(ouest-tv) : liens FICTIFS pour les tests, à remplacer par les vrais
-  // après publication (l'id Android correspond à applicationId).
+  // Play Store : identifiant Android (applicationId) ; App Store : Apple ID de
+  // l'app OUEST TV dans App Store Connect.
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.acangroup.ouest_tv',
-  appStoreUrl: 'https://apps.apple.com/app/ouest-tv/id0000000000',
+  appStoreUrl: 'https://apps.apple.com/app/id6746041939',
   shareTemplate:
       '{title}\n\n'
       "📺 Regardez Ouest TV, la chaîne d'information de l'Afrique de l'Ouest, en direct et en replay "
