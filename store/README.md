@@ -66,7 +66,11 @@ Fichier à envoyer : `build/app/outputs/bundle/release/app-release.aab`
 # Publier Ouest TV sur l'App Store (iPhone)
 
 L'app est configurée **iPhone uniquement** (pas d'iPad : pas de captures iPad à fournir).
-Identifiant (bundle ID) : **`com.acangroup.ouestTv`**.
+Identifiant (bundle ID) : **`com.acangroup.ouestTv`** — c'est l'app Ouest TV **déjà présente**
+sur l'App Store (dernière version approuvée : 1.0.2). Cette app est donc une **mise à jour** :
+pas besoin de créer une nouvelle app dans App Store Connect, utilisez la fiche existante, et la
+version (`version:` dans `pubspec.yaml`, avant le `+`) doit toujours être supérieure à la
+dernière publiée. iOS minimum : 15.0.
 
 ## 0. Prérequis
 - Un **compte Apple Developer** (99 $/an). Pour aCAN Group, un compte **Organisation**
